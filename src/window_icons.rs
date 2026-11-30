@@ -9,7 +9,7 @@
 //! `hicolor`), relying on host or runtime themes leaves those buttons blank
 //! whenever the host lacks matching symbolic icons. Instead, the SVGs are
 //! compiled into the binary and written at startup to a private icon theme
-//! under `$XDG_DATA_HOME/dev.nilltadios.CosmicAuthenticator/icons/`, which is
+//! under `$XDG_DATA_HOME/dev.nilltadios.Codeward/icons/`, which is
 //! temporarily prepended to `XDG_DATA_DIRS` while `libcosmic`'s `LazyLock`
 //! icon-theme cache initializes and verifies every single icon resolves.
 
@@ -25,27 +25,27 @@ const DIR: &str = "scalable/actions";
 
 /// Every symbolic icon name that `libcosmic`'s own widgets look up by name.
 const ICONS: [(&str, &[u8]); 21] = [
-    ("window-minimize-symbolic.svg", include_bytes!("../resources/icons/CosmicAuthenticator/scalable/actions/window-minimize-symbolic.svg")),
-    ("window-maximize-symbolic.svg", include_bytes!("../resources/icons/CosmicAuthenticator/scalable/actions/window-maximize-symbolic.svg")),
-    ("window-restore-symbolic.svg", include_bytes!("../resources/icons/CosmicAuthenticator/scalable/actions/window-restore-symbolic.svg")),
-    ("window-close-symbolic.svg", include_bytes!("../resources/icons/CosmicAuthenticator/scalable/actions/window-close-symbolic.svg")),
-    ("system-search-symbolic.svg", include_bytes!("../resources/icons/CosmicAuthenticator/scalable/actions/system-search-symbolic.svg")),
-    ("edit-clear-symbolic.svg", include_bytes!("../resources/icons/CosmicAuthenticator/scalable/actions/edit-clear-symbolic.svg")),
-    ("system-lock-screen-symbolic.svg", include_bytes!("../resources/icons/CosmicAuthenticator/scalable/actions/system-lock-screen-symbolic.svg")),
-    ("document-properties-symbolic.svg", include_bytes!("../resources/icons/CosmicAuthenticator/scalable/actions/document-properties-symbolic.svg")),
-    ("image-red-eye-symbolic.svg", include_bytes!("../resources/icons/CosmicAuthenticator/scalable/actions/image-red-eye-symbolic.svg")),
-    ("edit-symbolic.svg", include_bytes!("../resources/icons/CosmicAuthenticator/scalable/actions/edit-symbolic.svg")),
-    ("pan-down-symbolic.svg", include_bytes!("../resources/icons/CosmicAuthenticator/scalable/actions/pan-down-symbolic.svg")),
-    ("pan-up-symbolic.svg", include_bytes!("../resources/icons/CosmicAuthenticator/scalable/actions/pan-up-symbolic.svg")),
-    ("pan-end-symbolic.svg", include_bytes!("../resources/icons/CosmicAuthenticator/scalable/actions/pan-end-symbolic.svg")),
-    ("go-next-symbolic.svg", include_bytes!("../resources/icons/CosmicAuthenticator/scalable/actions/go-next-symbolic.svg")),
-    ("go-previous-symbolic.svg", include_bytes!("../resources/icons/CosmicAuthenticator/scalable/actions/go-previous-symbolic.svg")),
-    ("object-select-symbolic.svg", include_bytes!("../resources/icons/CosmicAuthenticator/scalable/actions/object-select-symbolic.svg")),
-    ("open-menu-symbolic.svg", include_bytes!("../resources/icons/CosmicAuthenticator/scalable/actions/open-menu-symbolic.svg")),
-    ("list-add-symbolic.svg", include_bytes!("../resources/icons/CosmicAuthenticator/scalable/actions/list-add-symbolic.svg")),
-    ("list-remove-symbolic.svg", include_bytes!("../resources/icons/CosmicAuthenticator/scalable/actions/list-remove-symbolic.svg")),
-    ("navbar-open-symbolic.svg", include_bytes!("../resources/icons/CosmicAuthenticator/scalable/actions/navbar-open-symbolic.svg")),
-    ("navbar-closed-symbolic.svg", include_bytes!("../resources/icons/CosmicAuthenticator/scalable/actions/navbar-closed-symbolic.svg")),
+    ("window-minimize-symbolic.svg", include_bytes!("../resources/icons/Codeward/scalable/actions/window-minimize-symbolic.svg")),
+    ("window-maximize-symbolic.svg", include_bytes!("../resources/icons/Codeward/scalable/actions/window-maximize-symbolic.svg")),
+    ("window-restore-symbolic.svg", include_bytes!("../resources/icons/Codeward/scalable/actions/window-restore-symbolic.svg")),
+    ("window-close-symbolic.svg", include_bytes!("../resources/icons/Codeward/scalable/actions/window-close-symbolic.svg")),
+    ("system-search-symbolic.svg", include_bytes!("../resources/icons/Codeward/scalable/actions/system-search-symbolic.svg")),
+    ("edit-clear-symbolic.svg", include_bytes!("../resources/icons/Codeward/scalable/actions/edit-clear-symbolic.svg")),
+    ("system-lock-screen-symbolic.svg", include_bytes!("../resources/icons/Codeward/scalable/actions/system-lock-screen-symbolic.svg")),
+    ("document-properties-symbolic.svg", include_bytes!("../resources/icons/Codeward/scalable/actions/document-properties-symbolic.svg")),
+    ("image-red-eye-symbolic.svg", include_bytes!("../resources/icons/Codeward/scalable/actions/image-red-eye-symbolic.svg")),
+    ("edit-symbolic.svg", include_bytes!("../resources/icons/Codeward/scalable/actions/edit-symbolic.svg")),
+    ("pan-down-symbolic.svg", include_bytes!("../resources/icons/Codeward/scalable/actions/pan-down-symbolic.svg")),
+    ("pan-up-symbolic.svg", include_bytes!("../resources/icons/Codeward/scalable/actions/pan-up-symbolic.svg")),
+    ("pan-end-symbolic.svg", include_bytes!("../resources/icons/Codeward/scalable/actions/pan-end-symbolic.svg")),
+    ("go-next-symbolic.svg", include_bytes!("../resources/icons/Codeward/scalable/actions/go-next-symbolic.svg")),
+    ("go-previous-symbolic.svg", include_bytes!("../resources/icons/Codeward/scalable/actions/go-previous-symbolic.svg")),
+    ("object-select-symbolic.svg", include_bytes!("../resources/icons/Codeward/scalable/actions/object-select-symbolic.svg")),
+    ("open-menu-symbolic.svg", include_bytes!("../resources/icons/Codeward/scalable/actions/open-menu-symbolic.svg")),
+    ("list-add-symbolic.svg", include_bytes!("../resources/icons/Codeward/scalable/actions/list-add-symbolic.svg")),
+    ("list-remove-symbolic.svg", include_bytes!("../resources/icons/Codeward/scalable/actions/list-remove-symbolic.svg")),
+    ("navbar-open-symbolic.svg", include_bytes!("../resources/icons/Codeward/scalable/actions/navbar-open-symbolic.svg")),
+    ("navbar-closed-symbolic.svg", include_bytes!("../resources/icons/Codeward/scalable/actions/navbar-closed-symbolic.svg")),
 ];
 
 /// Result of preparing the private libcosmic icon theme.
@@ -223,7 +223,7 @@ fn inherits(desktop: &str, bases: &[PathBuf]) -> Vec<String> {
 
 fn theme_files(inherits: &[String]) -> Vec<(String, Vec<u8>)> {
     let index = format!(
-        "[Icon Theme]\nName=COSMIC Authenticator window icons\nComment=Written by COSMIC Authenticator at startup\n\
+        "[Icon Theme]\nName=Codeward window icons\nComment=Written by Codeward at startup\n\
          Inherits={}\nDirectories={DIR}\nHidden=true\n\n[{DIR}]\nContext=Actions\nSize=16\nMinSize=8\nMaxSize=512\nType=Scalable\n",
         inherits.join(",")
     );
@@ -282,7 +282,7 @@ fn fallback_icon_theme() -> Option<String> {
         std::fs::read_to_string(file).ok().and_then(|t| ini_value(&t, section, key))
     };
     [
-        Some(String::from("CosmicAuthenticator")),
+        Some(String::from("Codeward")),
         read("kdeglobals", "Icons", "Theme"),
         read("gtk-3.0/settings.ini", "Settings", "gtk-icon-theme-name"),
         Some(String::from("breeze")),
@@ -299,7 +299,7 @@ mod tests {
     use std::path::{Path, PathBuf};
 
     fn scratch(name: &str) -> PathBuf {
-        let dir = std::env::temp_dir().join(format!("cosmic-auth-window-icons-{}-{name}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("codeward-window-icons-{}-{name}", std::process::id()));
         let _ = std::fs::remove_dir_all(&dir);
         std::fs::create_dir_all(&dir).unwrap();
         dir

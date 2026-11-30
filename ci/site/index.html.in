@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#000000">
-<meta name="description" content="COSMIC Authenticator: two-factor codes in a native COSMIC app, built on Proton Authenticator's open-source core, with Proton sign-in and sync. Not an official Proton app. Signed builds that update through COSMIC Store, Discover, GNOME Software and flatpak update.">
-<title>COSMIC Authenticator</title>
+<meta name="description" content="Codeward: two-factor codes built with libcosmic for the COSMIC™ desktop, on Proton Authenticator's open-source core, with Proton sign-in and sync. Independent third-party project; not affiliated with Proton AG or System76. Signed builds that update through COSMIC Store, Discover, GNOME Software and flatpak update.">
+<title>Codeward</title>
 <link rel="icon" href="icon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -62,7 +62,7 @@
     margin: .3rem 0 0; font: 900 clamp(2.2rem, 13cqi, 8.2rem)/.84 var(--display);
     letter-spacing: .01em; text-transform: uppercase; text-shadow: 6px 6px 0 var(--black);
   }
-  h1 span { display: block; color: var(--red); }
+  h1 span { color: var(--red); }
   .lede { max-width: 34rem; margin: 1.2rem 0 1.6rem; font-size: 1.15rem; }
   .lede b { color: #fff; }
   .version { display: inline-block; padding: .1rem .5rem; font: 600 .95rem var(--mono); color: var(--black); background: var(--text); }
@@ -155,16 +155,16 @@
 <header>
   <div class="wrap hero">
     <div class="intro">
-      <div class="tag rise d1"><span class="shelf" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span> Signed Flatpak for COSMIC &middot; not an official Proton app</div>
-      <h1 class="rise d2">COSMIC <span>Authenticator</span></h1>
-      <p class="lede rise d3">Your <b>two-factor codes</b> in a native COSMIC app, on Proton Authenticator's open-source Rust core, with Proton sign-in and sync. Updates arrive through COSMIC Store, Discover, GNOME Software and <code>flatpak update</code>. Current build <span class="version">@VERSION@</span></p>
+      <div class="tag rise d1"><span class="shelf" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span> Signed Flatpak for the COSMIC™ desktop &middot; unofficial</div>
+      <h1 class="rise d2">Code<span>ward</span></h1>
+      <p class="lede rise d3">Your <b>two-factor codes</b> in a native app built with libcosmic for the COSMIC™ desktop, on Proton Authenticator's open-source Rust core, with Proton sign-in and sync. Updates arrive through COSMIC Store, Discover, GNOME Software and <code>flatpak update</code>. Current build <span class="version">@VERSION@</span></p>
       <div class="actions rise d4">
-        <a class="btn primary" href="@APP@.flatpakref">Install COSMIC Authenticator &rarr;</a>
+        <a class="btn primary" href="@APP@.flatpakref">Install Codeward &rarr;</a>
         <a class="btn ghost" href="@REPO_FILE@">Add the repo only</a>
       </div>
       <p class="hint rise d4"><b>Install</b> downloads a small file. Open it and COSMIC Store, Discover or GNOME Software takes it from there.</p>
     </div>
-    <div class="badge rise d2"><img src="icon.svg" alt="COSMIC Authenticator icon: a black shield with a red countdown ring on red"></div>
+    <div class="badge rise d2"><img src="icon.svg" alt="Codeward icon: a black shield with a red countdown ring on red"></div>
   </div>
 </header>
 
@@ -196,7 +196,7 @@
       <h2>Installed from a downloaded file?</h2>
       <p>A copy installed from a <code>.flatpak</code> file never updates. Add the repo (first command above), then switch the installed app over. Only the app files are replaced. Your codes and settings in <code>~/.var/app/@APP@</code> and the keyring stay.</p>
       <div class="cmd"><pre>flatpak install --user --reinstall @REMOTE@ @APP@</pre><button class="copy" type="button">Copy</button></div>
-      <div class="note"><b>System-wide install?</b> The repo and the app must be in the same installation. If COSMIC Authenticator is installed system-wide, replace <code>--user</code> with <code>--system</code> in every command.</div>
+      <div class="note"><b>System-wide install?</b> The repo and the app must be in the same installation. If Codeward is installed system-wide, replace <code>--user</code> with <code>--system</code> in every command.</div>
     </div>
   </section>
 
@@ -205,7 +205,7 @@
     <div>
       <h2>Check it worked</h2>
       <p>The second column must say <code>@REMOTE@</code>. Anything else means updates will not reach you; run step 02.</p>
-      <div class="cmd"><pre>flatpak list --app --columns=application,origin,version | grep -i cosmicauthenticator</pre><button class="copy" type="button">Copy</button></div>
+      <div class="cmd"><pre>flatpak list --app --columns=application,origin,version | grep -i codeward</pre><button class="copy" type="button">Copy</button></div>
       <div class="cmd out"><pre>@APP@   @REMOTE@   @VERSION@</pre></div>
     </div>
   </section>
@@ -260,7 +260,7 @@
 
 <footer class="wrap">
   Built and signed by GitHub Actions from <a href="@REPO_URL@">@REPO_NAME@</a>. Machine-readable build info: <a href="state.json">state.json</a>.
-  GPL-3.0-only. Built on <a href="https://github.com/protonpass/proton-pass-common">Proton's open-source authenticator core</a>. Not an official Proton app, and not endorsed by Proton AG.
+  GPL-3.0-only. Built on <a href="https://github.com/protonpass/proton-pass-common">Proton's open-source authenticator core</a> with libcosmic for the COSMIC™ desktop. Not affiliated with or endorsed by Proton AG or System76.
 </footer>
 
 <script>

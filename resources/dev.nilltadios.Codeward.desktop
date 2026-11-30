@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Codeward
+GenericName=Two-factor codes
+Comment=Two-factor codes built with libcosmic for the COSMIC™ desktop (unofficial)
+Exec=codeward
+Icon=dev.nilltadios.Codeward
+Terminal=false
+Categories=Utility;Security;
+Keywords=2FA;TOTP;OTP;authenticator;Proton;Codeward;
+StartupWMClass=dev.nilltadios.Codeward

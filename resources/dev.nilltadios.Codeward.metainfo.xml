@@ -1,18 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <component type="desktop-application">
-  <id>dev.nilltadios.CosmicAuthenticator</id>
-  <name>Authenticator</name>
+  <id>dev.nilltadios.Codeward</id>
+  <name>Codeward</name>
   <summary>Two-factor codes, on Proton Authenticator's open-source core</summary>
   <metadata_license>CC0-1.0</metadata_license>
   <project_license>GPL-3.0-only</project_license>
-  <url type="homepage">https://nilltadios.github.io/cosmic-authenticator/</url>
-  <url type="vcs-browser">https://github.com/nilltadios/cosmic-authenticator</url>
+  <url type="homepage">https://nilltadios.github.io/codeward/</url>
+  <url type="vcs-browser">https://github.com/nilltadios/codeward</url>
   <developer id="dev.nilltadios"><name>nilltadios</name></developer>
   <description>
     <p>
-      A native COSMIC app for two-factor (TOTP and Steam) codes. Codes, imports,
-      exports and encryption come from Proton Authenticator's open-source Rust core.
-      Not an official Proton app.
+      A two-factor (TOTP and Steam) code app built with libcosmic for the COSMIC™ desktop.
+      Codes, imports, exports and encryption come from Proton Authenticator's open-source
+      Rust core. Independent third-party project; not affiliated with or endorsed by Proton AG
+      or System76.
     </p>
     <ul>
       <li>Add codes from a setup key, a QR code image or an otpauth:// link</li>
@@ -22,9 +23,16 @@
       <li>Codes are encrypted on disk, with the key in the system keyring or behind an app password</li>
     </ul>
   </description>
-  <launchable type="desktop-id">dev.nilltadios.CosmicAuthenticator.desktop</launchable>
+  <launchable type="desktop-id">dev.nilltadios.Codeward.desktop</launchable>
+  <provides>
+    <id>com.system76.CosmicApplication</id>
+    <binary>codeward</binary>
+  </provides>
   <content_rating type="oars-1.1"/>
   <releases>
+    <release version="0.5.0" date="2026-11-30">
+      <description><p>Renamed to Codeward (dev.nilltadios.Codeward) to comply with the COSMIC™ trademark policy, and declared Made-for-COSMIC application metadata.</p></description>
+    </release>
     <release version="0.4.0" date="2026-11-23">
       <description><p>Replaces the WebKitGTK login window with Proton's system-browser sign-in flow (raising the browser via Wayland xdg_activation_v1), moves the Flatpak runtime from GNOME 51 to Freedesktop 26.08, bundles all symbolic UI and widget icons into the app, and updates dependencies.</p></description>
     </release>

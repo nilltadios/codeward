@@ -19,9 +19,9 @@ import time
 from pathlib import Path
 
 PROJECT = Path(__file__).resolve().parent.parent
-BINARY = PROJECT / "target/release/cosmic-authenticator"
+BINARY = PROJECT / "target/release/codeward"
 PASSWORD = b"preview password"  # PREVIEW_PASSWORD in src/app.rs
-SERVICE = "dev.nilltadios.CosmicAuthenticator.test"
+SERVICE = "dev.nilltadios.Codeward.test"
 
 
 UNREADABLE = []
@@ -163,7 +163,7 @@ def main() -> int:
         check("password absent from the data files", not found, ", ".join(found))
         for user in ("vault-key", "proton-session"):
             check(f"password absent from keyring entry {user}", PASSWORD not in keyring_value(user))
-        check("lock.json holds no password field", b"password" not in (work / "data/cosmic-authenticator/lock.json").read_bytes())
+        check("lock.json holds no password field", b"password" not in (work / "data/codeward/lock.json").read_bytes())
     finally:
         sway.send_signal(signal.SIGTERM)
         sway.wait(timeout=10)

@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
-# Builds flatpak/dev.nilltadios.CosmicAuthenticator.flatpak, a single-file bundle.
+# Builds flatpak/dev.nilltadios.Codeward.flatpak, a single-file bundle.
 #
 #   flatpak/build.sh
-#   flatpak install --user flatpak/dev.nilltadios.CosmicAuthenticator.flatpak
+#   flatpak install --user flatpak/dev.nilltadios.Codeward.flatpak
 #
 # Needs flatpak-builder (or the org.flatpak.Builder app) and org.freedesktop.Sdk 26.08.
 # The manifest downloads the official Rust release pinned in rust-toolchain.toml.
@@ -10,7 +10,7 @@
 # the build sandbox has no network (flatpak-builder fetches the Rust archive).
 set -euo pipefail
 
-app_id="dev.nilltadios.CosmicAuthenticator"
+app_id="dev.nilltadios.Codeward"
 flatpak_dir="$(readlink -f "$(dirname "${BASH_SOURCE[0]}")")"
 project_dir="$(dirname "$flatpak_dir")"
 cd "$flatpak_dir"

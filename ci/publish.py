@@ -3,7 +3,7 @@
 
 Usage: publish.py REPO SITE BASE_URL GPG_KEY SOURCE_COMMIT
 This only writes local files. It does not deploy or publish anything itself.
-Adapted from Warehouse COSMIC's ci/publish.py.
+Adapted from Stockroom's ci/publish.py.
 """
 import base64
 import datetime
@@ -19,9 +19,9 @@ import tempfile
 import tomllib
 import urllib.parse
 
-APP = "dev.nilltadios.CosmicAuthenticator"
-REMOTE = "cosmic-authenticator"
-TITLE = "COSMIC Authenticator"
+APP = "dev.nilltadios.Codeward"
+REMOTE = "codeward"
+TITLE = "Codeward"
 RUNTIME = "Freedesktop 26.08"
 
 root = pathlib.Path(__file__).resolve().parents[1]
@@ -46,7 +46,7 @@ uids = [line.split(":")[9] for line in subprocess.run(
 ).stdout.decode(errors="replace").splitlines() if line.startswith("uid:")]
 if any("@" in uid for uid in uids):
     raise SystemExit(f"Signing key user ID contains an email address; remove it before publishing: {uids}")
-with tempfile.TemporaryDirectory(prefix="authenticator-verify-") as keyring:
+with tempfile.TemporaryDirectory(prefix="codeward-verify-") as keyring:
     os.chmod(keyring, 0o700)
     # OSTree reads an exported legacy keyring, not GnuPG's newer keybox format.
     (pathlib.Path(keyring) / "pubring.gpg").write_bytes(pub)
@@ -64,7 +64,7 @@ fingerprint = " ".join(fingerprint[i:i + 4] for i in range(0, len(fingerprint), 
 common = f"Url={base}repo/\nHomepage={base}\nIcon={base}icon.png\nGPGKey={gpg}\n"
 remote_file = f"{REMOTE}.flatpakrepo"
 (site / remote_file).write_text(f"[Flatpak Repo]\nTitle={TITLE}\nComment=Two-factor codes on Proton Authenticator's open-source core\n"
-                                f"Description=Signed {TITLE} builds (not an official Proton app)\n" + common)
+                                f"Description=Signed {TITLE} builds (not affiliated with Proton AG or System76)\n" + common)
 (site / f"{APP}.flatpakref").write_text(f"[Flatpak Ref]\nTitle={TITLE}\nName={APP}\nBranch=stable\nSuggestRemoteName={REMOTE}\n"
                                         "IsRuntime=false\nRuntimeRepo=https://dl.flathub.org/repo/flathub.flatpakrepo\n" + common)
 shutil.copy2(root / "resources" / f"{APP}.svg", site / "icon.svg")
@@ -75,7 +75,7 @@ published = datetime.datetime.now(datetime.timezone.utc)
 state = {"app_id": APP, "version": version, "runtime": RUNTIME, "source_commit": commit, "ostree_commit": ostree_commit,
          "published_at": published.isoformat(), "base_url": base, "signing_key": fingerprint.replace(" ", "")}
 (site / "state.json").write_text(json.dumps(state, indent=2) + "\n")
-repo_name = os.environ.get("GITHUB_REPOSITORY", "nilltadios/cosmic-authenticator")
+repo_name = os.environ.get("GITHUB_REPOSITORY", "nilltadios/codeward")
 values = {
     "APP": APP, "REMOTE": REMOTE, "REPO_FILE": remote_file, "BASE": base, "VERSION": version, "RUNTIME": RUNTIME,
     "PUBLISHED": published.date().isoformat(), "COMMIT": commit, "COMMIT_SHORT": commit[:12],

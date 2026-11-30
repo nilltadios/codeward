@@ -1,6 +1,6 @@
 [Icon Theme]
-Name=COSMIC Authenticator
-Comment=Bundled COSMIC symbolic icons for COSMIC Authenticator
+Name=Codeward
+Comment=Bundled symbolic icons for Codeward
 Inherits=breeze,Adwaita,hicolor
 Directories=scalable/actions,scalable/categories,scalable/mimetypes,scalable/places,scalable/status
 

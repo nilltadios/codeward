@@ -8,7 +8,7 @@
 set -euo pipefail
 
 seconds="${1:-60}"
-app_id="dev.nilltadios.CosmicAuthenticator"
+app_id="dev.nilltadios.Codeward"
 
 # The Flatpak instance's outer process; otherwise a native copy of the app.
 root="$(flatpak ps --columns=pid,application 2>/dev/null | awk -v id="$app_id" '$2 == id {print $1; exit}')"

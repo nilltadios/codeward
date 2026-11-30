@@ -1,4 +1,4 @@
-# Same Rust as the Flatpak build (flatpak/dev.nilltadios.CosmicAuthenticator.yml).
+# Same Rust as the Flatpak build (flatpak/dev.nilltadios.Codeward.yml).
 [toolchain]
 channel = "1.100.0"
 profile = "minimal"

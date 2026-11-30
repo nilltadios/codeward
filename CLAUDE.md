@@ -1,4 +1,4 @@
-# cosmic-authenticator: notes for Claude
+# Codeward: notes for Claude
 
 ## Goal (from the user, 2026-09-25)
 
@@ -89,14 +89,14 @@ Built: sign-in and account creation via Proton's `/desktop/login` browser fork
 (opened in the system browser via `xdg-open` / OpenURI portal; no WebKitGTK,
 GTK or Electron helper), and sync (`src/proton/`). The session (tokens and
 key password) is in the keyring as `proton-session`; links between local and
-Proton entries are in `$XDG_DATA_HOME/cosmic-authenticator/sync.json`.
+Proton entries are in `$XDG_DATA_HOME/codeward/sync.json`.
 
 Missing, in planned order:
 1. Automatic backups (daily, chosen folder, last 5
    kept, password), digit style (plain or boxed), animated code changes, the
    warning when the storage key is not in the keyring, and help links.
    The in-app update bar is not needed: `flatpak update` delivers new builds
-   through the local `cosmicauthenticator` remote (see Releasing).
+   through the local `codeward-local` remote (see Releasing).
 
 **Decided by the user on 2026-09-25 ("yes"):** to Proton's API, sign-in and sync
 present this app as the official Proton Authenticator client (`x-pm-appversion`,
@@ -131,7 +131,7 @@ before following a machine-specific note.
 **Fedora 44 with KDE Plasma on Wayland:**
 - `~` is `/home/nilllinux22`; this folder is at `.../@home/realcachy`, with that
   install's cargo home at `.../@home/realcachy/.cargo` and Fedora's at `~/.cargo`.
-- The COSMIC icon theme is not installed on the host, and `org.freedesktop.Platform//26.08` ships only `hicolor`; all app UI icons (`src/ui_icons.rs`) and `libcosmic` widget icons (`src/window_icons.rs`) are compiled into the binary from `resources/icons/CosmicAuthenticator/` and checked by `demo/check-icons.sh`.
+- The COSMIC icon theme is not installed on the host, and `org.freedesktop.Platform//26.08` ships only `hicolor`; all app UI icons (`src/ui_icons.rs`) and `libcosmic` widget icons (`src/window_icons.rs`) are compiled into the binary from `resources/icons/Codeward/` and checked by `demo/check-icons.sh`.
 - `gio trash` fails on this mount ("system internal mounts"); say so before
   falling back to `rm`.
 - Test windows go on the external monitor, DP-2 (see Building and testing).
@@ -141,12 +141,12 @@ Both:
   `com.system76.CosmicTheme.*` folders; the user's accent is red). Never test
   with `XDG_CONFIG_HOME` pointed elsewhere unless `cosmic` is linked in, or the
   app shows default teal, which looks like a theming bug.
-- Git repository since 2026-09-25; on GitHub as nilltadios/cosmic-authenticator
-  (public, `origin`, HTTPS) since 2026-11-03. "Commit" means a local commit;
+- Git repository since 2026-09-25; on GitHub as nilltadios/codeward
+  (formerly nilltadios/cosmic-authenticator; public, `origin`, HTTPS) since 2026-11-03. "Commit" means a local commit;
   push only when asked. Every push to main runs .github/workflows/flatpak.yml,
   which builds, signs and publishes the Flatpak repo on GitHub Pages
-  (https://nilltadios.github.io/cosmic-authenticator/, branch `stable`, remote
-  name `cosmic-authenticator`); "[skip ci]" in a message pushes without a
+  (https://nilltadios.github.io/codeward/, branch `stable`, remote
+  name `codeward`); "[skip ci]" in a message pushes without a
   release, and "[site only]" redeploys the page around the app already live
   (ci/mirror-live.sh; it refuses if app files changed since that build). The signing key (fingerprint 8402 3450 4490 3206 B410 E737 EFC3
   7D07 A14D A863) is the GPG_PRIVATE_KEY Actions secret; its only other copy is
@@ -179,9 +179,9 @@ Both:
   rebuild normally afterwards before measuring.
 - OpenPGP test fixtures: `tests/fixtures/make-pgp-fixtures.sh` (GnuPG, all calls
   non-interactive).
-- Flatpak: `flatpak/build.sh`, which writes `flatpak/dev.nilltadios.CosmicAuthenticator.flatpak`.
+- Flatpak: `flatpak/build.sh`, which writes `flatpak/dev.nilltadios.Codeward.flatpak`.
   It is installed for the user (`flatpak install --user …`); its vault is in
-  `~/.var/app/dev.nilltadios.CosmicAuthenticator`, separate from the native build's.
+  `~/.var/app/dev.nilltadios.Codeward`, separate from the native build's.
 - Measure on the user's real desktop: `demo/measure.sh 60` and
   `demo/measure.sh 60 --flatpak`. The user asked for their real session, not
   headless. Windows open on their screen, so say so first.
@@ -197,14 +197,14 @@ Both:
   also has `capture-screen.sh` for a one-monitor screenshot. Never use
   `spectacle --activewindow`; it captured the user's Claude window once.
 - The vault key and Proton session live in the keyring under service
-  `dev.nilltadios.CosmicAuthenticator`, **shared by every copy of the app,
+  `dev.nilltadios.Codeward`, **shared by every copy of the app,
   including the user's real Flatpak**. Turning the app lock on deletes the
   vault key, so a test that did that on the real service would make the real
   vault unreadable. Every test run sets
-  `AUTHENTICATOR_KEYRING_SERVICE=dev.nilltadios.CosmicAuthenticator.test` (the
+  `AUTHENTICATOR_KEYRING_SERVICE=dev.nilltadios.Codeward.test` (the
   demo scripts do). Never run the app against the real service with test data.
 - To give the Flatpak a test data folder, set the variables inside the sandbox:
-  `flatpak run --command=sh <app id> -c "XDG_DATA_HOME=… AUTHENTICATOR_KEYRING_SERVICE=….test exec cosmic-authenticator"`.
+  `flatpak run --command=sh <app id> -c "XDG_DATA_HOME=… AUTHENTICATOR_KEYRING_SERVICE=….test exec codeward"`.
   `flatpak run --env=XDG_DATA_HOME=…` is silently overridden, so the app would
   open the real vault and app lock (happened 2026-09-25, no harm). Check
   `/proc/<pid>/environ` of the running app.
@@ -214,10 +214,10 @@ Both:
 - `flatpak/release.sh X.Y.Z` releases to the installed Flatpak: raises the
   version (Cargo.toml, Cargo.lock, metainfo), runs the tests,
   builds, commits "Release X.Y.Z", then `flatpak update`s the app from the local
-  `cosmicauthenticator` remote (`file://…/flatpak/repo`, added 2026-09-27 on
+  `codeward-local` remote (`file://…/flatpak/repo`, added 2026-09-27 on
   CachyOS). It needs a clean tree, because the Flatpak builds the working tree.
   It updates the user's real app, so ask before running it.
-- The installed app now comes from the `cosmicauthenticator` remote (the user
+- The installed app now comes from the `codeward-local` remote (the user
   reinstalled it from there on 2026-09-27; data kept). It was first installed
   from the bundle, whose origin `flatpak update` never updates; release.sh
   prints the reinstall command if an install is still on the bundle.

@@ -33,7 +33,7 @@ fn entry() -> Result<keyring::Entry, String> {
 }
 
 const SEALED_PREFIX: &str = "sealed:";
-const SEALED_TAG: &[u8] = b"cosmic-authenticator;session";
+const SEALED_TAG: &[u8] = b"codeward;session";
 
 /// `lock_key` is the app lock's key, or `None` when the lock is off.
 pub fn load(lock_key: Option<&Key>) -> Result<Option<Session>, String> {

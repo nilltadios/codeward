@@ -10,7 +10,7 @@
 set -euo pipefail
 
 base=${1%/}/ key=$2 repo=$3
-app=dev.nilltadios.CosmicAuthenticator
+app=dev.nilltadios.Codeward
 ref=app/$app/x86_64/stable
 [[ ! -e $repo ]] || { echo "$repo already exists" >&2; exit 1; }
 

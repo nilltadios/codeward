@@ -7,14 +7,14 @@
 #   demo/lock-test.sh [output-dir]        # default: demo/screenshots/lock
 #
 # Uses a throwaway data folder and a keyring name of its own
-# (dev.nilltadios.CosmicAuthenticator.test), removed at the end, so the real
+# (dev.nilltadios.Codeward.test), removed at the end, so the real
 # vault key and Proton session are never touched. Needs sway, grim, secret-tool.
 set -euo pipefail
 
 project_dir="$(readlink -f "$(dirname "${BASH_SOURCE[0]}")/..")"
 out_dir="$(readlink -f "${1:-$project_dir/demo/screenshots/lock}")"
 work_dir="$(mktemp -d)"
-service="dev.nilltadios.CosmicAuthenticator.test"
+service="dev.nilltadios.Codeward.test"
 mkdir -p "$out_dir" "$work_dir"/{data,config,cache}
 ln -s "${XDG_CONFIG_HOME:-$HOME/.config}/cosmic" "$work_dir/config/cosmic"
 
@@ -28,10 +28,10 @@ trap cleanup EXIT
 # Capped: an uncapped build next to another once ran the laptop out of memory.
 systemd-run --user --scope --quiet -p MemoryMax=5G -p MemorySwapMax=2G nice -n 10 \
     cargo build --release -j 6 --features preview --manifest-path "$project_dir/Cargo.toml"
-binary="$project_dir/target/release/cosmic-authenticator"
+binary="$project_dir/target/release/codeward"
 export XDG_DATA_HOME="$work_dir/data" XDG_CONFIG_HOME="$work_dir/config" XDG_CACHE_HOME="$work_dir/cache"
 export AUTHENTICATOR_KEYRING_SERVICE="$service"
-data="$work_dir/data/cosmic-authenticator"
+data="$work_dir/data/codeward"
 secret-tool clear service "$service" 2>/dev/null || true
 "$binary" --import "$project_dir/demo/demo-export.json"
 

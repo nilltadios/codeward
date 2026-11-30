@@ -4,7 +4,7 @@
 # available (XDG_DATA_DIRS=/nonexistent, empty disposable HOME/XDG_DATA_HOME).
 #
 #   demo/check-icons.sh             # check both native (if built) and Flatpak (if built)
-#   demo/check-icons.sh --native    # check target/release/cosmic-authenticator
+#   demo/check-icons.sh --native    # check target/release/codeward
 #   demo/check-icons.sh --flatpak   # check flatpak/build-dir inside Freedesktop 26.08
 #
 # Exits non-zero if any icon is missing or falls outside the app's private theme.
@@ -24,7 +24,7 @@ data = json.loads(raw)
 missing = data.get("icons_missing", ["<unparsed>"])
 theme = data.get("icon_theme")
 checked = data.get("icons_checked", 0)
-if theme != "dev.nilltadios.CosmicAuthenticator" or missing or checked < 20:
+if theme != "dev.nilltadios.Codeward" or missing or checked < 20:
     print(f"FAIL [{label}]: theme={theme!r} checked={checked} missing={missing}", file=sys.stderr)
     sys.exit(1)
 print(f"PASS [{label}]: {checked} libcosmic widget icons resolved from bundled theme ({theme}); missing={missing}")
@@ -34,7 +34,7 @@ print(f"PASS [{label}]: {checked} libcosmic widget icons resolved from bundled t
 checked_any=0
 
 if [[ "$mode" == "all" || "$mode" == "--native" ]]; then
-    bin="$project_dir/target/release/cosmic-authenticator"
+    bin="$project_dir/target/release/codeward"
     if [[ -x "$bin" ]]; then
         checked_any=1
         mkdir -p "$work/native-home" "$work/native-data"
@@ -55,7 +55,7 @@ if [[ "$mode" == "all" || "$mode" == "--flatpak" ]]; then
         mkdir -p "$work/fp-home" "$work/fp-data"
         out="$(flatpak build --filesystem="$work" "$build_dir" sh -c '
             HOME="$1/fp-home" XDG_DATA_HOME="$1/fp-data" XDG_CONFIG_HOME="$1/fp-home/.config" \
-                XDG_DATA_DIRS=/nonexistent exec cosmic-authenticator --check-icons
+                XDG_DATA_DIRS=/nonexistent exec codeward --check-icons
         ' _ "$work")"
         check_json "flatpak" "$out"
     elif [[ "$mode" == "--flatpak" ]]; then

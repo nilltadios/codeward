@@ -62,7 +62,7 @@ impl ApiError {
             ApiError::Offline(detail) => format!("Cannot reach Proton ({detail})"),
             ApiError::SignedOut => String::from("The Proton session has ended. Sign in again to sync."),
             ApiError::Proton { code: APP_VERSION_BAD, .. } => String::from(
-                "Proton no longer accepts this version of Authenticator, so sync is paused. Update the app; \
+                "Proton no longer accepts this version of Codeward, so sync is paused. Update the app; \
                  your codes still work here.",
             ),
             ApiError::Proton { message, code, .. } if !message.is_empty() => format!("{message} (Proton error {code})"),

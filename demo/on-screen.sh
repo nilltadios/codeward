@@ -3,8 +3,8 @@
 # taking focus from the window you are using. The KWin script is loaded only
 # for the length of the command and nothing is saved to KWin's settings.
 #
-#   demo/on-screen.sh DP-2 ./target/release/cosmic-authenticator
-#   demo/on-screen.sh --fullscreen DP-2 ./target/release/cosmic-authenticator
+#   demo/on-screen.sh DP-2 ./target/release/codeward
+#   demo/on-screen.sh --fullscreen DP-2 ./target/release/codeward
 #   demo/on-screen.sh DP-2 demo/measure.sh 60
 #
 # Screen names come from `kscreen-doctor -o`. KDE Plasma 6 only.
@@ -17,7 +17,7 @@ if [[ "$1" == --fullscreen ]]; then
 fi
 target="$1"
 shift
-script_name="cosmic-authenticator-on-screen"
+script_name="codeward-on-screen"
 script_file="$(mktemp --suffix=.js)"
 kwin() { qdbus-qt6 org.kde.KWin /Scripting "org.kde.kwin.Scripting.$1" "${@:2}"; }
 

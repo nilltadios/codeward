@@ -6,15 +6,15 @@
 # Raises the version (Cargo.toml, Cargo.lock, metainfo),
 # runs the tests, builds with flatpak/build.sh, commits the version change, and
 # updates the installed app from the local repository flatpak/repo (the
-# `cosmicauthenticator` remote, added here if missing). The vault, app lock and
+# `codeward-local` remote, added here if missing). The vault, app lock and
 # Proton session are left as they are.
 #
 # The Flatpak builds the working tree, so it must be clean: the build then
 # matches the release commit.
 set -euo pipefail
 
-app_id="dev.nilltadios.CosmicAuthenticator"
-remote="cosmicauthenticator"
+app_id="dev.nilltadios.Codeward"
+remote="codeward-local"
 flatpak_dir="$(readlink -f "$(dirname "${BASH_SOURCE[0]}")")"
 project_dir="$(dirname "$flatpak_dir")"
 cd "$project_dir"

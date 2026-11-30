@@ -469,7 +469,7 @@ impl AppModel {
         // While locked nothing is loaded, so saving would overwrite the vault
         // with an empty list.
         if self.locked.is_some() {
-            return Err(String::from("Unlock Authenticator first"));
+            return Err(String::from("Unlock Codeward first"));
         }
         let key = match &self.vault_key {
             Some(key) => key.clone(),
@@ -600,7 +600,7 @@ impl AppModel {
         };
         let mut column = widget::column::with_capacity(6)
             .push(ui_icons::sized(ui_icons::LOCK, 64))
-            .push(widget::text::title3("Unlock Authenticator"))
+            .push(widget::text::title3("Unlock Codeward"))
             .push(widget::text::body("Enter your password:"))
             .push(
                 widget::secure_input("Password", locked.password.as_str(), None, true)
@@ -1228,7 +1228,7 @@ impl AppModel {
         let security = security
             .add(
                 settings::item::builder("App lock")
-                    .description("Asks for a password every time Authenticator starts.")
+                    .description("Asks for a password every time Codeward starts.")
                     .control(widget::dropdown(&["None", "Password"][..], Some(usize::from(self.lock.is_some())), Message::AppLock)),
             )
             .add(
@@ -1313,7 +1313,7 @@ impl cosmic::Application for AppModel {
     type Flags = ();
     type Message = Message;
 
-    const APP_ID: &'static str = "dev.nilltadios.CosmicAuthenticator";
+    const APP_ID: &'static str = "dev.nilltadios.Codeward";
 
     fn core(&self) -> &cosmic::Core {
         &self.core
@@ -1360,7 +1360,7 @@ impl cosmic::Application for AppModel {
             password_id: widget::Id::unique(),
         };
         app.refresh_codes();
-        app.set_header_title(String::from("Authenticator"));
+        app.set_header_title(String::from("Codeward"));
 
         let mut tasks = vec![if app.locked.is_some() {
             widget::text_input::focus(app.password_id.clone())
@@ -1368,7 +1368,7 @@ impl cosmic::Application for AppModel {
             app.open_data(None)
         }];
         if let Some(id) = app.core.main_window_id() {
-            tasks.push(app.set_window_title(String::from("Authenticator"), id));
+            tasks.push(app.set_window_title(String::from("Codeward"), id));
             tasks.push(app.attach_wayland_activation(id));
         }
         if app.settings.theme != AppTheme::System {
@@ -1478,7 +1478,7 @@ impl cosmic::Application for AppModel {
                 };
                 widget::dialog()
                     .title("Create password")
-                    .body("You will need this password to unlock Authenticator every time it restarts.")
+                    .body("You will need this password to unlock Codeward every time it restarts.")
                     .control(controls)
                     .primary_action(create)
                     .secondary_action(widget::button::standard("Cancel").on_press(Message::CloseDialog))

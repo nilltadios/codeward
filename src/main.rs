@@ -14,7 +14,7 @@ mod ui_icons;
 mod wayland_activation;
 mod window_icons;
 
-pub const APP_ID: &str = "dev.nilltadios.CosmicAuthenticator";
+pub const APP_ID: &str = "dev.nilltadios.Codeward";
 
 /// `--import FILE` adds the codes from an export or QR code image and exits.
 /// Password-protected exports read the password from `AUTHENTICATOR_EXPORT_PASSWORD`.
@@ -24,7 +24,7 @@ fn import_from_command_line(path: &str) -> Result<String, String> {
     let imported = import::import_bytes(&contents, password.as_deref())
         .map_err(|error| format!("Cannot import {path}: {}", error.message()))?;
     if lock::load()?.is_some() {
-        return Err(String::from("Authenticator has an app lock password; import from within the app instead"));
+        return Err(String::from("Codeward has an app lock password; import from within the app instead"));
     }
     let mut entries = store::load()?;
     let before = entries.len();

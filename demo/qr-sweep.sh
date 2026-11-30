@@ -11,4 +11,4 @@ uv run --no-project --with "qrcode[pil]" demo/make-small-qr.py --sweep "$dir"
 if [ -n "${QR_IMAGE:-}" ]; then cp "$QR_IMAGE" "$dir/real-image.png"; fi
 QR_DIR="$dir" CARGO_BUILD_JOBS="${CARGO_BUILD_JOBS:-6}" \
     systemd-run --user --scope -q -p MemoryMax=6G -p MemorySwapMax=2G nice -n 10 \
-    cargo test --release --bin cosmic-authenticator -- --ignored reads_every_qr_code_in_qr_dir --nocapture
+    cargo test --release --bin codeward -- --ignored reads_every_qr_code_in_qr_dir --nocapture

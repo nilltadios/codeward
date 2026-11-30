@@ -18,8 +18,8 @@ seconds="${1:-60}"
 shift || true
 project_dir="$(readlink -f "$(dirname "${BASH_SOURCE[0]}")/..")"
 work_dir="$(mktemp -d)"
-app_id="dev.nilltadios.CosmicAuthenticator"
-flatpak_vault="$HOME/.var/app/$app_id/data/cosmic-authenticator/vault.json"
+app_id="dev.nilltadios.Codeward"
+flatpak_vault="$HOME/.var/app/$app_id/data/codeward/vault.json"
 placed_vault=""
 cleanup() {
     [[ -n "$placed_vault" ]] && rm -f "$placed_vault"
@@ -32,11 +32,11 @@ if (($# == 0)) || [[ "$1" == --flatpak ]]; then
     systemd-run --user --scope --quiet -p MemoryMax=5G -p MemorySwapMax=2G nice -n 10 \
         cargo build --release -j 6 --manifest-path "$project_dir/Cargo.toml"
     # MEASURE_BINARY picks another build of this app, e.g. the GPU renderer's
-    # target/wgpu/release/cosmic-authenticator (cargo build --features wgpu --target-dir target/wgpu).
-    binary="${MEASURE_BINARY:-$project_dir/target/release/cosmic-authenticator}"
+    # target/wgpu/release/codeward (cargo build --features wgpu --target-dir target/wgpu).
+    binary="${MEASURE_BINARY:-$project_dir/target/release/codeward}"
     mkdir -p "$work_dir"/{data,cache}
     # A keyring name of its own, so no real key is read, replaced or deleted.
-    export AUTHENTICATOR_KEYRING_SERVICE="dev.nilltadios.CosmicAuthenticator.test"
+    export AUTHENTICATOR_KEYRING_SERVICE="dev.nilltadios.Codeward.test"
     XDG_DATA_HOME="$work_dir/data" "$binary" --import "$project_dir/demo/demo-export.json" >/dev/null
     if (($# == 0)); then
         # Throwaway vault and logo cache; the COSMIC theme and settings stay yours.
@@ -51,7 +51,7 @@ if (($# == 0)) || [[ "$1" == --flatpak ]]; then
         fi
         mkdir -p "$(dirname "$flatpak_vault")"
         placed_vault="$flatpak_vault"
-        cp "$work_dir/data/cosmic-authenticator/vault.json" "$flatpak_vault"
+        cp "$work_dir/data/codeward/vault.json" "$flatpak_vault"
         set -- flatpak run --env=AUTHENTICATOR_KEYRING_SERVICE="$AUTHENTICATOR_KEYRING_SERVICE" "$app_id"
     fi
 fi

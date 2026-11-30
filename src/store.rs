@@ -16,7 +16,7 @@ use base64::engine::general_purpose::STANDARD;
 use proton_authenticator::crypto::generate_encryption_key;
 use proton_authenticator::{AuthenticatorEntry, decrypt_entries, encrypt_entries};
 
-const KEYRING_SERVICE: &str = "dev.nilltadios.CosmicAuthenticator";
+const KEYRING_SERVICE: &str = "dev.nilltadios.Codeward";
 const KEYRING_USER: &str = "vault-key";
 
 /// The keyring service holding the vault key and the Proton session. Every
@@ -40,7 +40,7 @@ pub fn xdg_dir(variable: &str, fallback: &str) -> PathBuf {
             let home = std::env::var_os("HOME").expect("HOME is not set");
             PathBuf::from(home).join(fallback)
         });
-    base.join("cosmic-authenticator")
+    base.join("codeward")
 }
 
 pub fn data_dir() -> PathBuf {

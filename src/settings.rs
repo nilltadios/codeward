@@ -1,4 +1,4 @@
-//! App preferences, kept as JSON in `$XDG_CONFIG_HOME/cosmic-authenticator/settings.json`.
+//! App preferences, kept as JSON in `$XDG_CONFIG_HOME/codeward/settings.json`.
 //! Nothing secret lives here.
 
 use std::fs;

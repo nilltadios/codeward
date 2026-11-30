@@ -1123,6 +1123,33 @@ dependencies = [
 ]
 
 [[package]]
+name = "codeward"
+version = "0.5.0"
+dependencies = [
+ "aes-gcm 0.11.1",
+ "argon2 0.6.0",
+ "ashpd",
+ "base64 0.23.1",
+ "image",
+ "keyring",
+ "libc",
+ "libcosmic",
+ "pgp",
+ "proton-authenticator",
+ "rand_core 0.6.4",
+ "rqrr",
+ "serde",
+ "serde_json",
+ "tokio",
+ "ureq",
+ "url",
+ "wayland-backend",
+ "wayland-client",
+ "wayland-protocols",
+ "zeroize",
+]
+
+[[package]]
 name = "color_quant"
 version = "1.1.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1257,33 +1284,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "77745e017f5edba1a9c1d854f6f3a52dac8a12dd5af5d2f54aecf61e43d80d30"
 dependencies = [
  "libm",
-]
-
-[[package]]
-name = "cosmic-authenticator"
-version = "0.4.0"
-dependencies = [
- "aes-gcm 0.11.1",
- "argon2 0.6.0",
- "ashpd",
- "base64 0.23.1",
- "image",
- "keyring",
- "libc",
- "libcosmic",
- "pgp",
- "proton-authenticator",
- "rand_core 0.6.4",
- "rqrr",
- "serde",
- "serde_json",
- "tokio",
- "ureq",
- "url",
- "wayland-backend",
- "wayland-client",
- "wayland-protocols",
- "zeroize",
 ]
 
 [[package]]

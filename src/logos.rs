@@ -1,7 +1,7 @@
 //! Service logos. Proton's issuer list maps an issuer name to a logo address,
 //! usually the service's own site or Google's favicon service, the same source
 //! Proton Authenticator loads from. Downloads are cached in
-//! `$XDG_CACHE_HOME/cosmic-authenticator/logos`, so each logo is fetched once.
+//! `$XDG_CACHE_HOME/codeward/logos`, so each logo is fetched once.
 
 use std::collections::HashMap;
 use std::io::Read;
@@ -106,7 +106,7 @@ impl Logos {
 pub fn download(fetch: &Fetch) -> Option<Handle> {
     let agent: ureq::Agent = ureq::Agent::config_builder()
         .timeout_global(Some(Duration::from_secs(15)))
-        .user_agent(concat!("cosmic-authenticator/", env!("CARGO_PKG_VERSION")))
+        .user_agent(concat!("codeward/", env!("CARGO_PKG_VERSION")))
         .build()
         .into();
     let response = agent.get(&fetch.url).call().ok()?;

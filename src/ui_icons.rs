@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 
 //! App UI icons compiled directly into the binary from
-//! `resources/icons/CosmicAuthenticator/` (System76 COSMIC Icons, CC-BY-SA-4.0).
+//! `resources/icons/Codeward/` (System76 COSMIC Icons, CC-BY-SA-4.0).
 //!
 //! Never looked up by name from system icon themes, so the app renders
 //! identically on every desktop and inside `org.freedesktop.Platform` (which
@@ -10,18 +10,18 @@
 
 use cosmic::widget::icon;
 
-pub const ADD: &[u8] = include_bytes!("../resources/icons/CosmicAuthenticator/scalable/actions/list-add-symbolic.svg");
-pub const COPY: &[u8] = include_bytes!("../resources/icons/CosmicAuthenticator/scalable/actions/edit-copy-symbolic.svg");
-pub const DELETE: &[u8] = include_bytes!("../resources/icons/CosmicAuthenticator/scalable/places/user-trash-symbolic.svg");
-pub const DROPDOWN: &[u8] = include_bytes!("../resources/icons/CosmicAuthenticator/scalable/actions/pan-down-symbolic.svg");
-pub const EDIT: &[u8] = include_bytes!("../resources/icons/CosmicAuthenticator/scalable/actions/document-edit-symbolic.svg");
-pub const IMPORT: &[u8] = include_bytes!("../resources/icons/CosmicAuthenticator/scalable/actions/document-open-symbolic.svg");
-pub const LOCK: &[u8] = include_bytes!("../resources/icons/CosmicAuthenticator/scalable/actions/system-lock-screen-symbolic.svg");
-pub const PASTE: &[u8] = include_bytes!("../resources/icons/CosmicAuthenticator/scalable/actions/edit-paste-symbolic.svg");
-pub const QR_IMAGE: &[u8] = include_bytes!("../resources/icons/CosmicAuthenticator/scalable/mimetypes/image-x-generic-symbolic.svg");
-pub const SETTINGS: &[u8] = include_bytes!("../resources/icons/CosmicAuthenticator/scalable/categories/preferences-system-symbolic.svg");
-pub const WARNING: &[u8] = include_bytes!("../resources/icons/CosmicAuthenticator/scalable/status/dialog-warning-symbolic.svg");
-pub const WINDOW_CLOSE: &[u8] = include_bytes!("../resources/icons/CosmicAuthenticator/scalable/actions/window-close-symbolic.svg");
+pub const ADD: &[u8] = include_bytes!("../resources/icons/Codeward/scalable/actions/list-add-symbolic.svg");
+pub const COPY: &[u8] = include_bytes!("../resources/icons/Codeward/scalable/actions/edit-copy-symbolic.svg");
+pub const DELETE: &[u8] = include_bytes!("../resources/icons/Codeward/scalable/places/user-trash-symbolic.svg");
+pub const DROPDOWN: &[u8] = include_bytes!("../resources/icons/Codeward/scalable/actions/pan-down-symbolic.svg");
+pub const EDIT: &[u8] = include_bytes!("../resources/icons/Codeward/scalable/actions/document-edit-symbolic.svg");
+pub const IMPORT: &[u8] = include_bytes!("../resources/icons/Codeward/scalable/actions/document-open-symbolic.svg");
+pub const LOCK: &[u8] = include_bytes!("../resources/icons/Codeward/scalable/actions/system-lock-screen-symbolic.svg");
+pub const PASTE: &[u8] = include_bytes!("../resources/icons/Codeward/scalable/actions/edit-paste-symbolic.svg");
+pub const QR_IMAGE: &[u8] = include_bytes!("../resources/icons/Codeward/scalable/mimetypes/image-x-generic-symbolic.svg");
+pub const SETTINGS: &[u8] = include_bytes!("../resources/icons/Codeward/scalable/categories/preferences-system-symbolic.svg");
+pub const WARNING: &[u8] = include_bytes!("../resources/icons/Codeward/scalable/status/dialog-warning-symbolic.svg");
+pub const WINDOW_CLOSE: &[u8] = include_bytes!("../resources/icons/Codeward/scalable/actions/window-close-symbolic.svg");
 
 /// A symbolic icon handle drawn from compiled-in SVG bytes.
 pub fn handle(svg: &'static [u8]) -> icon::Handle {
@@ -127,7 +127,7 @@ mod tests {
         assert!(
             found.is_empty(),
             "icons looked up from system themes instead of compiled-in SVGs:\n{}\n\
-             Add the SVG to resources/icons/CosmicAuthenticator/ and expose it via src/ui_icons.rs \
+             Add the SVG to resources/icons/Codeward/ and expose it via src/ui_icons.rs \
              (or src/window_icons.rs if looked up internally by libcosmic).",
             found.join("\n")
         );

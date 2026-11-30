@@ -20,10 +20,10 @@ shots="${1:-}"
 work="$(mktemp -d)"
 port=$((20000 + RANDOM % 20000))
 export AUTHENTICATOR_API_URL="http://127.0.0.1:$port"
-export AUTHENTICATOR_KEYRING_SERVICE=dev.nilltadios.CosmicAuthenticator.test
+export AUTHENTICATOR_KEYRING_SERVICE=dev.nilltadios.Codeward.test
 export XDG_DATA_HOME="$work/data"
 export CARGO_BUILD_JOBS="${CARGO_BUILD_JOBS:-6}"
-binary="$project_dir/target/release/cosmic-authenticator"
+binary="$project_dir/target/release/codeward"
 server_pid=""
 
 clear_keyring() {
@@ -112,9 +112,9 @@ launch delete sync-delete '[[ $(entries) == 2 ]]'
 before="$(order)"
 launch reorder sync-reorder '[[ $(order) != "$before" ]]'
 test_bin proton::sync::tests::phone_changes_codes >/dev/null
-launch phone-added "" '[[ -f "$work/data/cosmic-authenticator/sync.json" ]] && grep -o remote_id "$work/data/cosmic-authenticator/sync.json" | wc -l | grep -qx 3'
+launch phone-added "" '[[ -f "$work/data/codeward/sync.json" ]] && grep -o remote_id "$work/data/codeward/sync.json" | wc -l | grep -qx 3'
 AUTHENTICATOR_TEST_DELETE=Phone test_bin proton::sync::tests::phone_changes_codes >/dev/null
-launch phone-deleted "" 'grep -o remote_id "$work/data/cosmic-authenticator/sync.json" | wc -l | grep -qx 2'
+launch phone-deleted "" 'grep -o remote_id "$work/data/codeward/sync.json" | wc -l | grep -qx 2'
 launch sign-out sync-off 'requests | grep -q "DELETE core/v4/auth"'
 
 echo "== Requests the app made"

@@ -26,10 +26,10 @@ trap cleanup EXIT
 # Capped: an uncapped build next to another once ran the laptop out of memory.
 systemd-run --user --scope --quiet -p MemoryMax=5G -p MemorySwapMax=2G nice -n 10 \
     cargo build --release -j 6 --features preview --manifest-path "$project_dir/Cargo.toml"
-binary="$project_dir/target/release/cosmic-authenticator"
+binary="$project_dir/target/release/codeward"
 export XDG_DATA_HOME="$work_dir/data" XDG_CONFIG_HOME="$work_dir/config" XDG_CACHE_HOME="$work_dir/cache"
 # A keyring name of its own, so no real key is read, replaced or deleted.
-export AUTHENTICATOR_KEYRING_SERVICE="dev.nilltadios.CosmicAuthenticator.test"
+export AUTHENTICATOR_KEYRING_SERVICE="dev.nilltadios.Codeward.test"
 "$binary" --import "$project_dir/demo/demo-export.json"
 
 # A 1600x1000 headless output; sway writes its socket names to a file on start.

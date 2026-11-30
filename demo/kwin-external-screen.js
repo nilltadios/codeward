@@ -4,7 +4,7 @@
 // on-screen.sh fills in the target screen and whether to go full screen.
 const TARGET = "__TARGET__";
 const FULLSCREEN = __FULLSCREEN__;
-const PREFIX = "dev.nilltadios.cosmicauthenticator";
+const PREFIX = "dev.nilltadios.codeward";
 
 const ours = (w) => w && String(w.resourceClass).toLowerCase().startsWith(PREFIX);
 let lastOther = ours(workspace.activeWindow) ? null : workspace.activeWindow;

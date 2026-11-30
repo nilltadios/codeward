@@ -1,22 +1,22 @@
-# cosmic-authenticator
+# Codeward
 
-Native COSMIC (libcosmic) app for two-factor codes, built on Proton Authenticator's
+Two-factor code app built with libcosmic for the COSMIC™ desktop, on Proton Authenticator's
 open-source Rust core (`proton-authenticator` in protonpass/proton-pass-common,
 GPL-3.0). Code generation, imports, exports and entry encryption all come from
 that core.
 
-Not an official Proton app.
+Independent third-party project; not affiliated with or endorsed by Proton AG or System76.
 
 ## Install
 
-**One click:** open [the install file](https://nilltadios.github.io/cosmic-authenticator/dev.nilltadios.CosmicAuthenticator.flatpakref) in COSMIC Store, Discover or GNOME Software.
+**One click:** open [the install file](https://nilltadios.github.io/codeward/dev.nilltadios.Codeward.flatpakref) in COSMIC Store, Discover or GNOME Software.
 
 **Terminal:**
 
 ```sh
 flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
-flatpak remote-add --user --if-not-exists cosmic-authenticator https://nilltadios.github.io/cosmic-authenticator/cosmic-authenticator.flatpakrepo
-flatpak install --user cosmic-authenticator dev.nilltadios.CosmicAuthenticator
+flatpak remote-add --user --if-not-exists codeward https://nilltadios.github.io/codeward/codeward.flatpakrepo
+flatpak install --user codeward dev.nilltadios.Codeward
 ```
 
 Updates arrive through `flatpak update`, COSMIC Store, Discover or GNOME Software like any other app. Every push to `main` builds, signs and publishes a new version ([workflow](.github/workflows/flatpak.yml)).
@@ -24,15 +24,17 @@ Updates arrive through `flatpak update`, COSMIC Store, Discover or GNOME Softwar
 **Installed it from a downloaded `.flatpak` file?** That copy never updates. Add the remote (second command above), then switch to it. Your codes and settings are kept:
 
 ```sh
-flatpak install --user --reinstall cosmic-authenticator dev.nilltadios.CosmicAuthenticator
+flatpak install --user --reinstall codeward dev.nilltadios.Codeward
 ```
 
 Use `--system` instead of `--user` in every command if you installed it system-wide.
 
+**Migrating from `dev.nilltadios.CosmicAuthenticator` (v0.4.0 and earlier)?** Because the App ID changed, install Codeward side by side, export your codes from the old app (*Settings → Export…*), import the file into Codeward (or sign in with Proton sync), then uninstall `dev.nilltadios.CosmicAuthenticator`.
+
 **Signing key fingerprint:** `8402 3450 4490 3206 B410  E737 EFC3 7D07 A14D A863`. To compare it with the key the site serves:
 
 ```sh
-curl -s https://nilltadios.github.io/cosmic-authenticator/cosmic-authenticator.flatpakrepo | sed -n 's/^GPGKey=//p' | base64 -d | gpg --show-keys
+curl -s https://nilltadios.github.io/codeward/codeward.flatpakrepo | sed -n 's/^GPGKey=//p' | base64 -d | gpg --show-keys
 ```
 
 ## Goal
@@ -50,7 +52,7 @@ and sync with a Proton account. Sign-in and one-way sync are built (see
 
 ```bash
 cargo build --release
-./target/release/cosmic-authenticator
+./target/release/codeward
 ./install.sh        # binary to ~/.local/bin, plus desktop entry and icon
 cargo test --release
 ```
@@ -59,9 +61,9 @@ cargo test --release
 
 ```bash
 flatpak/build.sh
-flatpak install --user flatpak/dev.nilltadios.CosmicAuthenticator.flatpak
-flatpak run dev.nilltadios.CosmicAuthenticator
-flatpak uninstall --user dev.nilltadios.CosmicAuthenticator   # to remove it
+flatpak install --user flatpak/dev.nilltadios.Codeward.flatpak
+flatpak run dev.nilltadios.Codeward
+flatpak uninstall --user dev.nilltadios.Codeward   # to remove it
 ```
 
 `build.sh` vendors the crates (pinned by `Cargo.lock`), then builds offline
@@ -70,7 +72,7 @@ with the official Rust release pinned in `rust-toolchain.toml`, and exports a si
 a native Wayland client, with X11 only as a fallback where there is no Wayland.
 Its sandbox allows network (logos), the Secret Service keyring (the vault key),
 read-only `~/.config/cosmic` (the theme) and files only through the file chooser.
-The Flatpak keeps its vault in `~/.var/app/dev.nilltadios.CosmicAuthenticator`,
+The Flatpak keeps its vault in `~/.var/app/dev.nilltadios.Codeward`,
 separate from the native build's; move codes between them with export and import.
 
 The default build draws with the GPU (libcosmic's `wgpu` renderer). Measured
@@ -80,7 +82,7 @@ scrolls and resizes smoothly where the software renderer lagged.
 The software renderer is still built in as a fallback: at startup the app tries
 the GPU and switches to software if the GPU renderer cannot start. To force one,
 set `ICED_BACKEND=tiny-skia` (software) or `ICED_BACKEND=wgpu`, for the Flatpak
-with `flatpak run --env=ICED_BACKEND=tiny-skia dev.nilltadios.CosmicAuthenticator`.
+with `flatpak run --env=ICED_BACKEND=tiny-skia dev.nilltadios.Codeward`.
 `cargo build --release --no-default-features` builds a software-only binary.
 
 It follows the COSMIC theme in `~/.config/cosmic` (accent colour, light or dark).
@@ -91,13 +93,13 @@ desktop's icon theme (KDE's, then GTK's, then Breeze or Adwaita).
 
 `flatpak/release.sh` releases a new version to the installed Flatpak. It raises
 the version, runs the tests, builds, commits, and updates the app from the local
-repository `flatpak/repo`. That repository is added once as the `cosmicauthenticator`
+repository `flatpak/repo`. That repository is added once as the `codeward-local`
 remote, so `flatpak update` can reach the app (a bundle install cannot):
 
 ```bash
-flatpak remote-add --user --no-gpg-verify cosmicauthenticator "file://$PWD/flatpak/repo"
-flatpak install --user --reinstall cosmicauthenticator dev.nilltadios.CosmicAuthenticator
-flatpak/release.sh 0.3.0
+flatpak remote-add --user --no-gpg-verify codeward-local "file://$PWD/flatpak/repo"
+flatpak install --user --reinstall codeward-local dev.nilltadios.Codeward
+flatpak/release.sh 0.5.0
 ```
 
 The reinstall keeps the vault, app lock and Proton session.
@@ -142,7 +144,7 @@ added here stay on this device. Two-way sync comes next.
 
 - The session (tokens and the key password that unlocks the account keys) is
   kept in the Secret Service keyring as `proton-session`.
-- `$XDG_DATA_HOME/cosmic-authenticator/sync.json` records which local code is
+- `$XDG_DATA_HOME/codeward/sync.json` records which local code is
   which Proton entry (ids and revisions only).
 - Turning sync off ends the session on Proton; the codes stay on this device.
 - To Proton's servers the app presents itself as the official Linux client.
@@ -157,7 +159,7 @@ How the official app signs in and syncs, with sources, is in
 
 *Settings → Security → App lock* works as in the official app on Linux: None
 or Password (the official app's biometrics option is not available on Linux).
-With a password, Authenticator asks for it every time it starts, and nothing
+With a password, Codeward asks for it every time it starts, and nothing
 is decrypted until it is entered.
 
 - The password goes through Argon2id with Proton's parameters (1 pass, 4
@@ -192,7 +194,7 @@ From the command line (password-protected exports read the password from
 `AUTHENTICATOR_EXPORT_PASSWORD`):
 
 ```bash
-./target/release/cosmic-authenticator --import path/to/export.json
+./target/release/codeward --import path/to/export.json
 ```
 
 Delete plain export files after importing them.
@@ -205,12 +207,12 @@ with the file can copy every code. The file is written readable by you only.
 
 ## Storage
 
-- Vault: `$XDG_DATA_HOME/cosmic-authenticator/vault.json` (mode 0600). Each entry is
+- Vault: `$XDG_DATA_HOME/codeward/vault.json` (mode 0600). Each entry is
   encrypted separately with Proton's `encrypt_entries` (AES-GCM).
-- Key: Secret Service keyring, service `dev.nilltadios.CosmicAuthenticator`, stored as
+- Key: Secret Service keyring, service `dev.nilltadios.Codeward`, stored as
   Base64 text because KDE rejects binary secrets that `keyring` 3.x labels as text.
-- Settings: `$XDG_CONFIG_HOME/cosmic-authenticator/settings.json` (nothing secret).
-- Logos: `$XDG_CACHE_HOME/cosmic-authenticator/logos`. With *Service logos* on,
+- Settings: `$XDG_CONFIG_HOME/codeward/settings.json` (nothing secret).
+- Logos: `$XDG_CACHE_HOME/codeward/logos`. With *Service logos* on,
   each logo is downloaded once from the address in Proton's issuer list, usually
   the service's own site or Google's favicon service, as Proton Authenticator
   does. Turning it off stops all network access.

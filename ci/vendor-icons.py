@@ -1,5 +1,5 @@
 #!/usr/bin/env -S uv run
-"""Regenerate resources/icons/CosmicAuthenticator from pinned COSMIC Icons."""
+"""Regenerate resources/icons/Codeward from pinned COSMIC Icons."""
 import pathlib
 import shutil
 import subprocess
@@ -8,7 +8,7 @@ import tempfile
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 COMMIT = "f1a282a0822aed1f0083dd2ab2e6c65bd5b401eb"
 URL = "https://github.com/pop-os/cosmic-icons.git"
-DEST = ROOT / "resources/icons/CosmicAuthenticator"
+DEST = ROOT / "resources/icons/Codeward"
 
 ICONS = [
     "dialog-warning-symbolic",
@@ -44,7 +44,7 @@ ICONS = [
 if DEST.exists():
     raise SystemExit("Refusing to overwrite existing theme. Move it aside before regenerating.")
 
-with tempfile.TemporaryDirectory(prefix="authenticator-icons-") as work:
+with tempfile.TemporaryDirectory(prefix="codeward-icons-") as work:
     source = pathlib.Path(work) / "source"
     subprocess.run(["git", "clone", "--quiet", URL, str(source)], check=True)
     subprocess.run(["git", "-C", str(source), "checkout", "--quiet", COMMIT], check=True)
@@ -73,8 +73,8 @@ with tempfile.TemporaryDirectory(prefix="authenticator-icons-") as work:
     directories = sorted(str(p.relative_to(DEST)) for p in (DEST / "scalable").iterdir() if p.is_dir())
     index = (
         "[Icon Theme]\n"
-        "Name=COSMIC Authenticator\n"
-        "Comment=Bundled COSMIC symbolic icons for COSMIC Authenticator\n"
+        "Name=Codeward\n"
+        "Comment=Bundled symbolic icons for Codeward\n"
         "Inherits=breeze,Adwaita,hicolor\n"
         "Directories=" + ",".join(directories) + "\n"
     )
@@ -88,7 +88,7 @@ with tempfile.TemporaryDirectory(prefix="authenticator-icons-") as work:
     (DEST / "SOURCE.txt").write_text(
         f"Cosmic Icons by System76\n{URL}\nCommit: {COMMIT}\n"
         "Icon assets: CC-BY-SA-4.0 (see LICENSE).\n"
-        "Minimal scalable symbolic subset used by cosmic-authenticator and libcosmic.\n"
+        "Minimal scalable symbolic subset used by codeward and libcosmic.\n"
     )
 
 print(DEST)
