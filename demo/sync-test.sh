@@ -23,6 +23,7 @@ export AUTHENTICATOR_API_URL="http://127.0.0.1:$port"
 export AUTHENTICATOR_KEYRING_SERVICE=dev.nilltadios.Codeward.test
 export XDG_DATA_HOME="$work/data"
 export CARGO_BUILD_JOBS="${CARGO_BUILD_JOBS:-6}"
+export AWS_LC_SYS_USE_SYSTEM="${AWS_LC_SYS_USE_SYSTEM:-0}"
 binary="$project_dir/target/release/codeward"
 server_pid=""
 

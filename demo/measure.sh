@@ -29,6 +29,7 @@ trap cleanup EXIT
 
 if (($# == 0)) || [[ "$1" == --flatpak ]]; then
     # Capped: an uncapped build next to another once ran the laptop out of memory.
+    export AWS_LC_SYS_USE_SYSTEM="${AWS_LC_SYS_USE_SYSTEM:-0}"
     systemd-run --user --scope --quiet -p MemoryMax=5G -p MemorySwapMax=2G nice -n 10 \
         cargo build --release -j 6 --manifest-path "$project_dir/Cargo.toml"
     # MEASURE_BINARY picks another build of this app, e.g. the GPU renderer's
