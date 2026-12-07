@@ -81,7 +81,7 @@ rc = 0
 
 # Direct crates intentionally held on an older major/minor line for ecosystem compatibility.
 INTENTIONAL_PINS = {
-    "rand_core": ("0.6", "required by pgp 0.21 message builder"),
+    "rand_core": ("0.6", "required by pgp 0.22 message builder"),
 }
 
 
