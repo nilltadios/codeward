@@ -49,6 +49,7 @@ modules:
       prepend-path: /app/lib/rust/bin
       env:
         CARGO_HOME: /run/build/codeward/cargo
+        AWS_LC_SYS_USE_SYSTEM: "0"
     build-commands:
       - rustc --version && cargo --version
       - mkdir -p .cargo && cp flatpak/cargo-config.toml .cargo/config.toml

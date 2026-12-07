@@ -1,0 +1,5 @@
+# Build aws-lc-sys from its bundled source rather than auto-detecting a host
+# system install (e.g. /usr/lib/aws-lc/libcrypto.so on Arch/CachyOS), whose
+# -lcrypto gets shadowed by -L/usr/lib (OpenSSL) on the linker command line.
+[env]
+AWS_LC_SYS_USE_SYSTEM = "0"
