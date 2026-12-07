@@ -1,5 +1,5 @@
 # Same Rust as the Flatpak build (flatpak/dev.nilltadios.Codeward.yml).
 [toolchain]
-channel = "1.100.0"
+channel = "1.100.1"
 profile = "minimal"
 components = ["rustfmt", "clippy"]
