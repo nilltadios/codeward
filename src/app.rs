@@ -6,7 +6,7 @@ use std::sync::Arc;
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::time::{Duration, SystemTime, UNIX_EPOCH};
 
-use cosmic::app::context_drawer::{self, ContextDrawer};
+use cosmic::app::context_drawer::ContextDrawer;
 use cosmic::dialog::file_chooser::{self, FileFilter};
 use cosmic::iced::futures::SinkExt;
 use cosmic::iced::futures::channel::oneshot;
@@ -637,12 +637,12 @@ impl AppModel {
     fn open_drawer(&mut self, drawer: Drawer) {
         self.add_menu_open = false;
         self.drawer = Some(drawer);
-        self.core.window.show_context = true;
+        self.set_show_context(true);
     }
 
     fn close_drawer(&mut self) {
         self.drawer = None;
-        self.core.window.show_context = false;
+        self.set_show_context(false);
     }
 
     fn snapshot(&self) -> Snapshot {
@@ -1185,7 +1185,7 @@ impl AppModel {
             .push(widget::button::suggested("Save").on_press(Message::SaveForm));
 
         let title = if form.editing.is_some() { "Edit code" } else { "Add code" };
-        context_drawer::context_drawer(content, Message::CloseDrawer).title(title).footer(footer)
+        widget::context_drawer(content, Message::CloseDrawer).title(title).footer(footer)
     }
 
     fn settings_drawer(&self) -> ContextDrawer<'_, Message> {
@@ -1277,7 +1277,7 @@ impl AppModel {
             .push(data)
             .push(about)
             .spacing(cosmic::theme::spacing().space_m);
-        context_drawer::context_drawer(content, Message::CloseDrawer).title("Settings")
+        widget::context_drawer(content, Message::CloseDrawer).title("Settings")
     }
 
     fn export(&mut self, path: PathBuf) -> Result<(), String> {
@@ -1381,13 +1381,14 @@ impl cosmic::Application for AppModel {
         (app, Task::batch(tasks))
     }
 
-    fn context_drawer(&self) -> Option<ContextDrawer<'_, Message>> {
-        if !self.core.window.show_context || self.locked.is_some() {
-            return None;
+    fn context_drawer(&self) -> ContextDrawer<'_, Message> {
+        if self.locked.is_some() {
+            return widget::context_drawer_disabled();
         }
-        match self.drawer.as_ref()? {
-            Drawer::Form(form) => Some(self.form_drawer(form)),
-            Drawer::Settings => Some(self.settings_drawer()),
+        match self.drawer.as_ref() {
+            Some(Drawer::Form(form)) => self.form_drawer(form),
+            Some(Drawer::Settings) => self.settings_drawer(),
+            None => widget::context_drawer_disabled(),
         }
     }
 
