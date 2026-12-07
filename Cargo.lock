@@ -2172,7 +2172,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "e35d6e78f4cebb90e51d543db8fe41528851d6deeef6ef21ebd4bfdc1e784776"
 dependencies = [
  "libc",
- "windows-sys 0.61.2",
+ "windows-sys 0.52.0",
 ]
 
 [[package]]
@@ -5551,8 +5551,8 @@ checksum = "263a3f48f01e7309e857138bd47f785585b4a005e8e56c6d2824ce91195999c3"
 
 [[package]]
 name = "proton-authenticator"
-version = "2.3.5"
-source = "git+https://github.com/protonpass/proton-pass-common.git#806b7b9dbf9e58bbcb36009b60ff31fce2c8155d"
+version = "2.4.2"
+source = "git+https://github.com/protonpass/proton-pass-common.git#c2227153fd70dc9de5dcca1668e3565a3ea23c66"
 dependencies = [
  "aes-gcm 0.11.1",
  "argon2 0.6.0",
@@ -5586,8 +5586,8 @@ dependencies = [
 
 [[package]]
 name = "proton-pass-derive"
-version = "2.3.5"
-source = "git+https://github.com/protonpass/proton-pass-common.git#806b7b9dbf9e58bbcb36009b60ff31fce2c8155d"
+version = "2.4.2"
+source = "git+https://github.com/protonpass/proton-pass-common.git#c2227153fd70dc9de5dcca1668e3565a3ea23c66"
 dependencies = [
  "quote",
  "syn 3.0.10",
@@ -5595,8 +5595,8 @@ dependencies = [
 
 [[package]]
 name = "proton-pass-totp"
-version = "2.3.5"
-source = "git+https://github.com/protonpass/proton-pass-common.git#806b7b9dbf9e58bbcb36009b60ff31fce2c8155d"
+version = "2.4.2"
+source = "git+https://github.com/protonpass/proton-pass-common.git#c2227153fd70dc9de5dcca1668e3565a3ea23c66"
 dependencies = [
  "proton-pass-derive",
  "serde",
@@ -6023,7 +6023,7 @@ dependencies = [
  "errno",
  "libc",
  "linux-raw-sys 0.4.15",
- "windows-sys 0.59.0",
+ "windows-sys 0.52.0",
 ]
 
 [[package]]
@@ -6036,7 +6036,7 @@ dependencies = [
  "errno",
  "libc",
  "linux-raw-sys 0.12.1",
- "windows-sys 0.61.2",
+ "windows-sys 0.52.0",
 ]
 
 [[package]]
@@ -6808,10 +6808,10 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "32497e9a4c7b38532efcdebeef879707aa9f794296a4f0244f6f69e9bc8574bd"
 dependencies = [
  "fastrand",
- "getrandom 0.4.3",
+ "getrandom 0.3.4",
  "once_cell",
  "rustix 1.1.6",
- "windows-sys 0.61.2",
+ "windows-sys 0.52.0",
 ]
 
 [[package]]
@@ -7856,7 +7856,7 @@ version = "0.1.11"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "c2a7b1c03c876122aa43f3020e6c3c3ee5c05081c9a00739faf7503aeba10d22"
 dependencies = [
- "windows-sys 0.61.2",
+ "windows-sys 0.48.0",
 ]
 
 [[package]]
