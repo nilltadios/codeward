@@ -30,6 +30,9 @@
   </provides>
   <content_rating type="oars-1.1"/>
   <releases>
+    <release version="0.5.1" date="2026-12-07">
+      <description><p>Built with Rust 1.100.1 and updated libcosmic (with animated context drawer transitions), Proton's core (2.4.2), pgp 0.22 (OpenPGP security and correctness fixes), ureq 3.6, and latest crates.</p></description>
+    </release>
     <release version="0.5.0" date="2026-11-30">
       <description><p>Renamed to Codeward (dev.nilltadios.Codeward) to comply with the COSMIC™ trademark policy, and declared Made-for-COSMIC application metadata.</p></description>
     </release>

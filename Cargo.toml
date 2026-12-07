@@ -1,6 +1,6 @@
 [package]
 name = "codeward"
-version = "0.5.0"
+version = "0.5.1"
 edition = "2024"
 license = "GPL-3.0-only"
 description = "Two-factor code app built with libcosmic for the COSMIC™ desktop, on Proton Authenticator's Rust core"
